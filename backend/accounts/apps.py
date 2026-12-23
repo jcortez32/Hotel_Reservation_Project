@@ -1,6 +1,7 @@
 """App config for accounts."""
 
 from django.apps import AppConfig
+from django.db.models.signals import post_migrate
 
 
 class AccountsConfig(AppConfig):
@@ -10,4 +11,6 @@ class AccountsConfig(AppConfig):
 
     def ready(self):
         """Connect signal handlers."""
-        from . import signals  # noqa: F401
+        from . import signals
+
+        post_migrate.connect(signals.create_role_groups, sender=self)
