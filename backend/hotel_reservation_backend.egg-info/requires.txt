@@ -1,0 +1,23 @@
+Django==5.2.20
+django-allauth[headless,socialaccount]==65.23.1
+django-cors-headers==4.9.0
+django-environ==0.14.0
+django-filter==26.2
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+gunicorn==27.0.1
+psycopg[binary]==3.3.10
+stripe==17.1.0
+
+[:sys_platform != "darwin" or platform_machine != "x86_64"]
+cryptography==51.0.1
+
+[:sys_platform == "darwin" and platform_machine == "x86_64"]
+cryptography==48.0.1
+
+[dev]
+factory_boy==3.3.3
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-django==4.14.0
+ruff==0.17.6

@@ -1,3 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hotel-reservation-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==5.2.20",
+    "django-allauth[headless,socialaccount]==65.23.1",
+    "django-cors-headers==4.9.0",
+    "django-environ==0.14.0",
+    "django-filter==26.2",
+    "djangorestframework==3.18.3",
+    "drf-spectacular==0.30.0",
+    "gunicorn==27.0.1",
+    "psycopg[binary]==3.3.10",
+    "stripe==17.1.0",
+    # Newer cryptography releases have no ready-made build for Intel Macs.
+    "cryptography==48.0.1; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "cryptography==51.0.1; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]
+[project.optional-dependencies]
+# Testing and linting tools, not needed on the server.
+dev = [
+    "factory_boy==3.3.3",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-django==4.14.0",
+    "ruff==0.17.6",
+]
+
+
+[tool.setuptools]
+packages = []  # This is a Django project, not a library, so only install its dependencies.
+
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
 python_files = ["tests.py", "test_*.py"]

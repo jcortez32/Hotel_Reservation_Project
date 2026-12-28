@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: hotel-reservation-backend
+Version: 0.1.0
+Requires-Python: >=3.12
+Requires-Dist: Django==5.2.20
+Requires-Dist: django-allauth[headless,socialaccount]==65.23.1
+Requires-Dist: django-cors-headers==4.9.0
+Requires-Dist: django-environ==0.14.0
+Requires-Dist: django-filter==26.2
+Requires-Dist: djangorestframework==3.18.3
+Requires-Dist: drf-spectacular==0.30.0
+Requires-Dist: gunicorn==27.0.1
+Requires-Dist: psycopg[binary]==3.3.10
+Requires-Dist: stripe==17.1.0
+Requires-Dist: cryptography==48.0.1; sys_platform == "darwin" and platform_machine == "x86_64"
+Requires-Dist: cryptography==51.0.1; sys_platform != "darwin" or platform_machine != "x86_64"
+Provides-Extra: dev
+Requires-Dist: factory_boy==3.3.3; extra == "dev"
+Requires-Dist: pytest==9.2.0; extra == "dev"
+Requires-Dist: pytest-cov==7.1.0; extra == "dev"
+Requires-Dist: pytest-django==4.14.0; extra == "dev"
+Requires-Dist: ruff==0.17.6; extra == "dev"

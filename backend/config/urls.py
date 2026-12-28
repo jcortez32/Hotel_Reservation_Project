@@ -24,4 +24,5 @@ urlpatterns = [
     path("_allauth/", include("allauth.headless.urls")),   # JSON auth API for Vue
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
+    path("api/payments/", include("payments.urls")),
 ]
